@@ -1,0 +1,13 @@
+function increment(value:int) returns result:int {
+    result = value + 1;
+}
+
+function demo(numbers:int[], index:int)
+requires index >= 0 and index < length(numbers)
+returns answer:int
+uses current
+{
+    current = numbers[index];
+    answer = increment(current);
+    assert answer > current;
+}

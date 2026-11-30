@@ -1,0 +1,889 @@
+{
+  "ast": {
+  "kind": "Program",
+  "functions": [
+    {
+      "kind": "Function",
+      "name": "increment",
+      "parameters": [
+        {
+          "kind": "Variable",
+          "name": "x",
+          "type": "int",
+          "position": {
+            "offset": 19,
+            "line": 1,
+            "column": 20
+          }
+        }
+      ],
+      "returns": [
+        {
+          "kind": "Variable",
+          "name": "r",
+          "type": "int",
+          "position": {
+            "offset": 34,
+            "line": 1,
+            "column": 35
+          }
+        }
+      ],
+      "requires": null,
+      "ensures": null,
+      "locals": [],
+      "body": {
+        "kind": "Block",
+        "statements": [
+          {
+            "kind": "Assign",
+            "targets": [
+              "r"
+            ],
+            "value": {
+              "kind": "Binary",
+              "operator": "+",
+              "left": {
+                "kind": "Name",
+                "name": "x",
+                "position": {
+                  "offset": 50,
+                  "line": 2,
+                  "column": 9
+                }
+              },
+              "right": {
+                "kind": "IntegerLiteral",
+                "value": "1",
+                "position": {
+                  "offset": 54,
+                  "line": 2,
+                  "column": 13
+                }
+              },
+              "position": {
+                "offset": 50,
+                "line": 2,
+                "column": 9
+              }
+            },
+            "position": {
+              "offset": 46,
+              "line": 2,
+              "column": 5
+            }
+          }
+        ],
+        "position": {
+          "offset": 40,
+          "line": 1,
+          "column": 41
+        }
+      },
+      "position": {
+        "offset": 0,
+        "line": 1,
+        "column": 1
+      }
+    },
+    {
+      "kind": "Function",
+      "name": "demo",
+      "parameters": [
+        {
+          "kind": "Variable",
+          "name": "a",
+          "type": "int[]",
+          "position": {
+            "offset": 74,
+            "line": 5,
+            "column": 15
+          }
+        },
+        {
+          "kind": "Variable",
+          "name": "n",
+          "type": "int",
+          "position": {
+            "offset": 83,
+            "line": 5,
+            "column": 24
+          }
+        }
+      ],
+      "returns": [
+        {
+          "kind": "Variable",
+          "name": "b",
+          "type": "int[]",
+          "position": {
+            "offset": 114,
+            "line": 7,
+            "column": 9
+          }
+        },
+        {
+          "kind": "Variable",
+          "name": "total",
+          "type": "int",
+          "position": {
+            "offset": 123,
+            "line": 7,
+            "column": 18
+          }
+        }
+      ],
+      "requires": {
+        "kind": "Binary",
+        "operator": ">=",
+        "left": {
+          "kind": "Name",
+          "name": "n",
+          "position": {
+            "offset": 99,
+            "line": 6,
+            "column": 10
+          }
+        },
+        "right": {
+          "kind": "IntegerLiteral",
+          "value": "0",
+          "position": {
+            "offset": 104,
+            "line": 6,
+            "column": 15
+          }
+        },
+        "position": {
+          "offset": 99,
+          "line": 6,
+          "column": 10
+        }
+      },
+      "ensures": {
+        "kind": "Binary",
+        "operator": ">=",
+        "left": {
+          "kind": "Name",
+          "name": "total",
+          "position": {
+            "offset": 141,
+            "line": 8,
+            "column": 9
+          }
+        },
+        "right": {
+          "kind": "IntegerLiteral",
+          "value": "0",
+          "position": {
+            "offset": 150,
+            "line": 8,
+            "column": 18
+          }
+        },
+        "position": {
+          "offset": 141,
+          "line": 8,
+          "column": 9
+        }
+      },
+      "locals": [
+        {
+          "kind": "Variable",
+          "name": "i",
+          "type": "int",
+          "position": {
+            "offset": 157,
+            "line": 9,
+            "column": 6
+          }
+        },
+        {
+          "kind": "Variable",
+          "name": "temporary",
+          "type": null,
+          "position": {
+            "offset": 164,
+            "line": 9,
+            "column": 13
+          }
+        }
+      ],
+      "body": {
+        "kind": "Block",
+        "statements": [
+          {
+            "kind": "Assign",
+            "targets": [
+              "b"
+            ],
+            "value": {
+              "kind": "Name",
+              "name": "a",
+              "position": {
+                "offset": 184,
+                "line": 11,
+                "column": 9
+              }
+            },
+            "position": {
+              "offset": 180,
+              "line": 11,
+              "column": 5
+            }
+          },
+          {
+            "kind": "Assign",
+            "targets": [
+              "total"
+            ],
+            "value": {
+              "kind": "IntegerLiteral",
+              "value": "0",
+              "position": {
+                "offset": 199,
+                "line": 12,
+                "column": 13
+              }
+            },
+            "position": {
+              "offset": 191,
+              "line": 12,
+              "column": 5
+            }
+          },
+          {
+            "kind": "Assign",
+            "targets": [
+              "i"
+            ],
+            "value": {
+              "kind": "IntegerLiteral",
+              "value": "0",
+              "position": {
+                "offset": 210,
+                "line": 13,
+                "column": 9
+              }
+            },
+            "position": {
+              "offset": 206,
+              "line": 13,
+              "column": 5
+            }
+          },
+          {
+            "kind": "Assume",
+            "predicate": {
+              "kind": "Binary",
+              "operator": "<=",
+              "left": {
+                "kind": "Name",
+                "name": "n",
+                "position": {
+                  "offset": 224,
+                  "line": 14,
+                  "column": 12
+                }
+              },
+              "right": {
+                "kind": "Call",
+                "name": "length",
+                "arguments": [
+                  {
+                    "kind": "Name",
+                    "name": "a",
+                    "position": {
+                      "offset": 236,
+                      "line": 14,
+                      "column": 24
+                    }
+                  }
+                ],
+                "position": {
+                  "offset": 229,
+                  "line": 14,
+                  "column": 17
+                }
+              },
+              "position": {
+                "offset": 224,
+                "line": 14,
+                "column": 12
+              }
+            },
+            "position": {
+              "offset": 217,
+              "line": 14,
+              "column": 5
+            }
+          },
+          {
+            "kind": "While",
+            "condition": {
+              "kind": "Binary",
+              "operator": "<",
+              "left": {
+                "kind": "Name",
+                "name": "i",
+                "position": {
+                  "offset": 251,
+                  "line": 15,
+                  "column": 12
+                }
+              },
+              "right": {
+                "kind": "Name",
+                "name": "n",
+                "position": {
+                  "offset": 255,
+                  "line": 15,
+                  "column": 16
+                }
+              },
+              "position": {
+                "offset": 251,
+                "line": 15,
+                "column": 12
+              }
+            },
+            "invariant": {
+              "kind": "Binary",
+              "operator": "and",
+              "left": {
+                "kind": "Binary",
+                "operator": ">=",
+                "left": {
+                  "kind": "Name",
+                  "name": "i",
+                  "position": {
+                    "offset": 268,
+                    "line": 15,
+                    "column": 29
+                  }
+                },
+                "right": {
+                  "kind": "IntegerLiteral",
+                  "value": "0",
+                  "position": {
+                    "offset": 273,
+                    "line": 15,
+                    "column": 34
+                  }
+                },
+                "position": {
+                  "offset": 268,
+                  "line": 15,
+                  "column": 29
+                }
+              },
+              "right": {
+                "kind": "Binary",
+                "operator": ">=",
+                "left": {
+                  "kind": "Name",
+                  "name": "total",
+                  "position": {
+                    "offset": 279,
+                    "line": 15,
+                    "column": 40
+                  }
+                },
+                "right": {
+                  "kind": "IntegerLiteral",
+                  "value": "0",
+                  "position": {
+                    "offset": 288,
+                    "line": 15,
+                    "column": 49
+                  }
+                },
+                "position": {
+                  "offset": 279,
+                  "line": 15,
+                  "column": 40
+                }
+              },
+              "position": {
+                "offset": 268,
+                "line": 15,
+                "column": 29
+              }
+            },
+            "body": {
+              "kind": "Block",
+              "statements": [
+                {
+                  "kind": "Assign",
+                  "targets": [
+                    "total"
+                  ],
+                  "value": {
+                    "kind": "Binary",
+                    "operator": "+",
+                    "left": {
+                      "kind": "Name",
+                      "name": "total",
+                      "position": {
+                        "offset": 308,
+                        "line": 16,
+                        "column": 17
+                      }
+                    },
+                    "right": {
+                      "kind": "ArrayRead",
+                      "array": {
+                        "kind": "Name",
+                        "name": "a",
+                        "position": {
+                          "offset": 316,
+                          "line": 16,
+                          "column": 25
+                        }
+                      },
+                      "index": {
+                        "kind": "Name",
+                        "name": "i",
+                        "position": {
+                          "offset": 318,
+                          "line": 16,
+                          "column": 27
+                        }
+                      },
+                      "position": {
+                        "offset": 316,
+                        "line": 16,
+                        "column": 25
+                      }
+                    },
+                    "position": {
+                      "offset": 308,
+                      "line": 16,
+                      "column": 17
+                    }
+                  },
+                  "position": {
+                    "offset": 300,
+                    "line": 16,
+                    "column": 9
+                  }
+                },
+                {
+                  "kind": "Assign",
+                  "targets": [
+                    "b"
+                  ],
+                  "value": {
+                    "kind": "ArraySet",
+                    "array": {
+                      "kind": "Name",
+                      "name": "b",
+                      "position": {
+                        "offset": 330,
+                        "line": 17,
+                        "column": 9
+                      }
+                    },
+                    "index": {
+                      "kind": "Name",
+                      "name": "i",
+                      "position": {
+                        "offset": 332,
+                        "line": 17,
+                        "column": 11
+                      }
+                    },
+                    "value": {
+                      "kind": "Call",
+                      "name": "increment",
+                      "arguments": [
+                        {
+                          "kind": "ArrayRead",
+                          "array": {
+                            "kind": "Name",
+                            "name": "a",
+                            "position": {
+                              "offset": 347,
+                              "line": 17,
+                              "column": 26
+                            }
+                          },
+                          "index": {
+                            "kind": "Name",
+                            "name": "i",
+                            "position": {
+                              "offset": 349,
+                              "line": 17,
+                              "column": 28
+                            }
+                          },
+                          "position": {
+                            "offset": 347,
+                            "line": 17,
+                            "column": 26
+                          }
+                        }
+                      ],
+                      "position": {
+                        "offset": 337,
+                        "line": 17,
+                        "column": 16
+                      }
+                    },
+                    "position": {
+                      "offset": 330,
+                      "line": 17,
+                      "column": 9
+                    }
+                  },
+                  "position": {
+                    "offset": 330,
+                    "line": 17,
+                    "column": 9
+                  }
+                },
+                {
+                  "kind": "Assign",
+                  "targets": [
+                    "i"
+                  ],
+                  "value": {
+                    "kind": "Binary",
+                    "operator": "+",
+                    "left": {
+                      "kind": "Name",
+                      "name": "i",
+                      "position": {
+                        "offset": 366,
+                        "line": 18,
+                        "column": 13
+                      }
+                    },
+                    "right": {
+                      "kind": "IntegerLiteral",
+                      "value": "1",
+                      "position": {
+                        "offset": 370,
+                        "line": 18,
+                        "column": 17
+                      }
+                    },
+                    "position": {
+                      "offset": 366,
+                      "line": 18,
+                      "column": 13
+                    }
+                  },
+                  "position": {
+                    "offset": 362,
+                    "line": 18,
+                    "column": 9
+                  }
+                }
+              ],
+              "position": {
+                "offset": 290,
+                "line": 15,
+                "column": 51
+              }
+            },
+            "position": {
+              "offset": 244,
+              "line": 15,
+              "column": 5
+            }
+          },
+          {
+            "kind": "If",
+            "condition": {
+              "kind": "Binary",
+              "operator": "==",
+              "left": {
+                "kind": "Name",
+                "name": "n",
+                "position": {
+                  "offset": 387,
+                  "line": 20,
+                  "column": 9
+                }
+              },
+              "right": {
+                "kind": "IntegerLiteral",
+                "value": "0",
+                "position": {
+                  "offset": 392,
+                  "line": 20,
+                  "column": 14
+                }
+              },
+              "position": {
+                "offset": 387,
+                "line": 20,
+                "column": 9
+              }
+            },
+            "thenBranch": {
+              "kind": "Block",
+              "statements": [
+                {
+                  "kind": "Assert",
+                  "predicate": {
+                    "kind": "Binary",
+                    "operator": "==",
+                    "left": {
+                      "kind": "Name",
+                      "name": "total",
+                      "position": {
+                        "offset": 412,
+                        "line": 21,
+                        "column": 16
+                      }
+                    },
+                    "right": {
+                      "kind": "IntegerLiteral",
+                      "value": "0",
+                      "position": {
+                        "offset": 421,
+                        "line": 21,
+                        "column": 25
+                      }
+                    },
+                    "position": {
+                      "offset": 412,
+                      "line": 21,
+                      "column": 16
+                    }
+                  },
+                  "position": {
+                    "offset": 405,
+                    "line": 21,
+                    "column": 9
+                  }
+                }
+              ],
+              "position": {
+                "offset": 395,
+                "line": 20,
+                "column": 17
+              }
+            },
+            "elseBranch": {
+              "kind": "Block",
+              "statements": [
+                {
+                  "kind": "Block",
+                  "statements": [
+                    {
+                      "kind": "Assign",
+                      "targets": [
+                        "temporary"
+                      ],
+                      "value": {
+                        "kind": "Binary",
+                        "operator": "/",
+                        "left": {
+                          "kind": "Unary",
+                          "operator": "-",
+                          "operand": {
+                            "kind": "Name",
+                            "name": "total",
+                            "position": {
+                              "offset": 460,
+                              "line": 23,
+                              "column": 24
+                            }
+                          },
+                          "position": {
+                            "offset": 459,
+                            "line": 23,
+                            "column": 23
+                          }
+                        },
+                        "right": {
+                          "kind": "IntegerLiteral",
+                          "value": "2",
+                          "position": {
+                            "offset": 468,
+                            "line": 23,
+                            "column": 32
+                          }
+                        },
+                        "position": {
+                          "offset": 459,
+                          "line": 23,
+                          "column": 23
+                        }
+                      },
+                      "position": {
+                        "offset": 447,
+                        "line": 23,
+                        "column": 11
+                      }
+                    }
+                  ],
+                  "position": {
+                    "offset": 445,
+                    "line": 23,
+                    "column": 9
+                  }
+                },
+                {
+                  "kind": "Assert",
+                  "predicate": {
+                    "kind": "Binary",
+                    "operator": "or",
+                    "left": {
+                      "kind": "Unary",
+                      "operator": "not",
+                      "operand": {
+                        "kind": "Binary",
+                        "operator": "<",
+                        "left": {
+                          "kind": "Name",
+                          "name": "total",
+                          "position": {
+                            "offset": 493,
+                            "line": 24,
+                            "column": 21
+                          }
+                        },
+                        "right": {
+                          "kind": "IntegerLiteral",
+                          "value": "0",
+                          "position": {
+                            "offset": 501,
+                            "line": 24,
+                            "column": 29
+                          }
+                        },
+                        "position": {
+                          "offset": 493,
+                          "line": 24,
+                          "column": 21
+                        }
+                      },
+                      "position": {
+                        "offset": 488,
+                        "line": 24,
+                        "column": 16
+                      }
+                    },
+                    "right": {
+                      "kind": "BooleanLiteral",
+                      "value": false,
+                      "position": {
+                        "offset": 507,
+                        "line": 24,
+                        "column": 35
+                      }
+                    },
+                    "position": {
+                      "offset": 488,
+                      "line": 24,
+                      "column": 16
+                    }
+                  },
+                  "position": {
+                    "offset": 481,
+                    "line": 24,
+                    "column": 9
+                  }
+                }
+              ],
+              "position": {
+                "offset": 435,
+                "line": 22,
+                "column": 12
+              }
+            },
+            "position": {
+              "offset": 383,
+              "line": 20,
+              "column": 5
+            }
+          }
+        ],
+        "position": {
+          "offset": 174,
+          "line": 10,
+          "column": 1
+        }
+      },
+      "position": {
+        "offset": 60,
+        "line": 5,
+        "column": 1
+      }
+    }
+  ],
+  "position": {
+    "offset": 0,
+    "line": 1,
+    "column": 1
+  }
+},
+  "expressionTypes": [
+    {"kind":"Name","position":"17:26","type":"int[]"},
+    {"kind":"Name","position":"14:24","type":"int[]"},
+    {"kind":"Name","position":"16:27","type":"int"},
+    {"kind":"ArraySet","position":"17:9","type":"int[]"},
+    {"kind":"Binary","position":"24:21","type":"bool"},
+    {"kind":"Name","position":"18:13","type":"int"},
+    {"kind":"IntegerLiteral","position":"8:18","type":"int"},
+    {"kind":"Name","position":"8:9","type":"int"},
+    {"kind":"Name","position":"11:9","type":"int[]"},
+    {"kind":"Name","position":"15:16","type":"int"},
+    {"kind":"IntegerLiteral","position":"15:34","type":"int"},
+    {"kind":"Name","position":"17:9","type":"int[]"},
+    {"kind":"IntegerLiteral","position":"2:13","type":"int"},
+    {"kind":"IntegerLiteral","position":"13:9","type":"int"},
+    {"kind":"Binary","position":"20:9","type":"bool"},
+    {"kind":"Unary","position":"24:16","type":"bool"},
+    {"kind":"Name","position":"16:25","type":"int[]"},
+    {"kind":"IntegerLiteral","position":"12:13","type":"int"},
+    {"kind":"Name","position":"23:24","type":"int"},
+    {"kind":"Binary","position":"16:17","type":"int"},
+    {"kind":"Name","position":"21:16","type":"int"},
+    {"kind":"Unary","position":"23:23","type":"int"},
+    {"kind":"IntegerLiteral","position":"24:29","type":"int"},
+    {"kind":"Binary","position":"15:29","type":"bool"},
+    {"kind":"Binary","position":"15:40","type":"bool"},
+    {"kind":"Name","position":"16:17","type":"int"},
+    {"kind":"ArrayRead","position":"17:26","type":"int"},
+    {"kind":"IntegerLiteral","position":"15:49","type":"int"},
+    {"kind":"BooleanLiteral","position":"24:35","type":"bool"},
+    {"kind":"ArrayRead","position":"16:25","type":"int"},
+    {"kind":"Binary","position":"21:16","type":"bool"},
+    {"kind":"Call","position":"17:16","type":"int"},
+    {"kind":"Binary","position":"15:12","type":"bool"},
+    {"kind":"IntegerLiteral","position":"21:25","type":"int"},
+    {"kind":"Binary","position":"23:23","type":"int"},
+    {"kind":"Binary","position":"6:10","type":"bool"},
+    {"kind":"Name","position":"15:40","type":"int"},
+    {"kind":"Name","position":"17:28","type":"int"},
+    {"kind":"Name","position":"6:10","type":"int"},
+    {"kind":"IntegerLiteral","position":"6:15","type":"int"},
+    {"kind":"Binary","position":"18:13","type":"int"},
+    {"kind":"IntegerLiteral","position":"20:14","type":"int"},
+    {"kind":"IntegerLiteral","position":"18:17","type":"int"},
+    {"kind":"Call","position":"14:17","type":"int"},
+    {"kind":"Binary","position":"24:16","type":"bool"},
+    {"kind":"Binary","position":"8:9","type":"bool"},
+    {"kind":"Name","position":"20:9","type":"int"},
+    {"kind":"Name","position":"15:29","type":"int"},
+    {"kind":"Binary","position":"14:12","type":"bool"},
+    {"kind":"IntegerLiteral","position":"23:32","type":"int"},
+    {"kind":"Name","position":"2:9","type":"int"},
+    {"kind":"Name","position":"24:21","type":"int"},
+    {"kind":"Binary","position":"15:29","type":"bool"},
+    {"kind":"Name","position":"14:12","type":"int"},
+    {"kind":"Binary","position":"2:9","type":"int"},
+    {"kind":"Name","position":"15:12","type":"int"},
+    {"kind":"Name","position":"17:11","type":"int"}
+  ],
+  "localTypes": {
+    "increment": {},
+    "demo": {"temporary":"int"}
+  }
+}
+
